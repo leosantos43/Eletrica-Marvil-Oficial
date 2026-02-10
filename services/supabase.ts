@@ -1,0 +1,25 @@
+import { createClient } from '@supabase/supabase-js';
+
+// Setup Supabase client
+// Using provided credentials as default
+const supabaseUrl = process.env.SUPABASE_URL || 'https://muealqfayezomxcdijla.supabase.co';
+const supabaseKey = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11ZWFscWZheWV6b214Y2RpamxhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ2MTQ5NDAsImV4cCI6MjA4MDE5MDk0MH0.lcZV3HhdNsODKdBcnViTUsCuPt0VXAFGwsHpO8fOWEM';
+
+export const supabase = createClient(supabaseUrl, supabaseKey);
+
+// Utility to check if we have valid credentials to decide whether to use real API or Mock
+export const isSupabaseConfigured = () => {
+  // Check if we are using real credentials (not placeholders)
+  return supabaseUrl.includes('supabase.co') && supabaseKey.length > 20;
+};
+
+// Helper to generate UUIDs in frontend if DB defaults are missing
+export const generateUUID = () => {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+};
