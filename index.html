@@ -23,11 +23,6 @@
     <meta property="og:description" content="Gestão inteligente de obras elétricas. Controle total na palma da mão." />
     <meta property="og:image" content="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=1200&auto=format&fit=crop" />
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content="Elétrica Marvil - Gestão Inteligente" />
-    <meta property="twitter:description" content="Desenvolvido por TI SEM FRONTEIRA. Inovação em gestão de obras." />
-
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -71,6 +66,43 @@
       }
       ::-webkit-scrollbar-thumb:hover {
         background: #FF7A00; 
+      }
+
+      /* PRINT OPTIMIZATION */
+      @media print {
+        @page {
+          margin: 1.5cm;
+          size: auto;
+        }
+        
+        body, html {
+          background-color: white !important;
+          color: black !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+
+        #root, .flex, .flex-col, main, .overflow-y-auto {
+          height: auto !important;
+          overflow: visible !important;
+          display: block !important;
+        }
+
+        /* Hide elements that shouldn't be printed */
+        header, aside, footer, .print\:hidden, button {
+          display: none !important;
+        }
+
+        /* Ensure report content uses full width */
+        .animate-fade-in {
+          animation: none !important;
+          transform: none !important;
+        }
+
+        /* Prevent cutting inside table rows or cards */
+        tr, .bg-slate-50, .mb-10, h4 {
+          break-inside: avoid;
+        }
       }
     </style>
   <script type="importmap">

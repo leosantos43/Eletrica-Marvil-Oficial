@@ -89,7 +89,6 @@ const Reports = () => {
         if (!groups[key]) groups[key] = [];
         groups[key].push(chk);
     });
-    // Return sorted keys
     return Object.keys(groups).sort().reduce((obj, key) => {
         obj[key] = groups[key];
         return obj;
@@ -124,7 +123,7 @@ const Reports = () => {
   const selectedProjectName = selectedProjectId === 'all' ? 'Todas as Obras' : projects.find(p => p.id === selectedProjectId)?.nome || 'Obra';
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 print:space-y-0">
       {/* Configuration Header - Hidden on Print */}
       <div className="bg-secondary p-6 rounded-xl border border-gray-800 shadow-lg print:hidden">
         <div className="flex items-center gap-3 mb-6">
@@ -190,7 +189,7 @@ const Reports = () => {
 
       {/* Report Content - Visible on screen and print */}
       {(checklists.length > 0 || finance.length > 0) ? (
-          <div className="bg-white p-8 md:p-12 rounded-xl shadow-2xl print:shadow-none print:p-0 min-h-[1000px] animate-fade-in font-serif text-slate-900">
+          <div className="bg-white p-8 md:p-12 rounded-xl shadow-2xl print:shadow-none print:p-0 animate-fade-in font-serif text-slate-900 print:rounded-none overflow-visible h-auto min-h-screen">
               
               {/* Report Header */}
               <div className="flex justify-between items-start border-b-2 border-slate-200 pb-6 mb-8">
@@ -206,7 +205,7 @@ const Reports = () => {
               </div>
 
               {/* Financial Summary Section */}
-              <div className="mb-10">
+              <div className="mb-10 break-inside-avoid">
                   <h4 className="text-sm font-black uppercase text-slate-400 mb-4 border-l-4 border-primary pl-2 font-sans">1. Resumo Financeiro Global</h4>
                   <div className="grid grid-cols-3 gap-6 font-sans">
                       <div className="bg-slate-50 p-4 rounded-lg border border-slate-200">
@@ -231,13 +230,13 @@ const Reports = () => {
                   <h4 className="text-sm font-black uppercase text-slate-400 mb-6 border-l-4 border-primary pl-2 font-sans">2. Atividades e Checklists por Obra</h4>
                   
                   {Object.keys(groupedChecklists).map((obraNome) => (
-                      <div key={obraNome} className="mb-8 last:mb-0">
+                      <div key={obraNome} className="mb-8 last:mb-0 break-inside-avoid-page">
                           <h5 className="text-xs font-bold uppercase text-slate-800 bg-slate-100 py-1.5 px-3 rounded mb-4 font-sans border-l-2 border-slate-400">
                               Obra: {obraNome}
                           </h5>
                           <div className="space-y-4 font-sans pl-4">
                               {groupedChecklists[obraNome].map((chk) => (
-                                  <div key={chk.id} className="border border-slate-100 p-4 rounded-lg bg-slate-50/50">
+                                  <div key={chk.id} className="border border-slate-100 p-4 rounded-lg bg-slate-50/50 break-inside-avoid">
                                       <div className="flex justify-between items-start mb-2">
                                           <div>
                                               <p className="text-sm font-bold text-slate-900">{chk.template_nome}</p>
@@ -276,7 +275,7 @@ const Reports = () => {
               </div>
 
               {/* Finance Table Section Agrupada */}
-              <div>
+              <div className="mb-10">
                   <h4 className="text-sm font-black uppercase text-slate-400 mb-6 border-l-4 border-primary pl-2 font-sans">3. Detalhamento Financeiro por Obra</h4>
                   
                   {Object.keys(groupedFinance).map((obraNome) => {
@@ -286,7 +285,7 @@ const Reports = () => {
                       const obraBalance = obraIncome - obraExpense;
 
                       return (
-                          <div key={obraNome} className="mb-10 last:mb-0">
+                          <div key={obraNome} className="mb-10 last:mb-0 break-inside-avoid-page">
                               <div className="flex justify-between items-center bg-slate-100 py-1.5 px-3 rounded mb-2 border-l-2 border-slate-400">
                                   <h5 className="text-xs font-bold uppercase text-slate-800 font-sans">
                                       Obra: {obraNome}
@@ -299,7 +298,7 @@ const Reports = () => {
                                       </span>
                                   </div>
                               </div>
-                              <div className="overflow-x-auto pl-4">
+                              <div className="overflow-x-visible pl-4">
                                 <table className="w-full text-[10px] font-sans text-left border-collapse">
                                     <thead>
                                         <tr className="border-b border-slate-300 text-slate-500 uppercase">
@@ -332,7 +331,7 @@ const Reports = () => {
                   {finance.length === 0 && <p className="text-xs text-slate-400 italic font-sans">Nenhum lançamento no período.</p>}
                   
                   {finance.length > 0 && (
-                      <div className="mt-6 border-t-2 border-slate-900 pt-4 text-right">
+                      <div className="mt-6 border-t-2 border-slate-900 pt-4 text-right break-inside-avoid">
                           <p className="text-xs font-black uppercase text-slate-900">Total Geral de Todas as Obras Listadas</p>
                           <p className={`text-xl font-mono font-bold ${totals.balance >= 0 ? 'text-emerald-800' : 'text-rose-800'}`}>
                               R$ {totals.balance.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
@@ -342,14 +341,14 @@ const Reports = () => {
               </div>
 
               {/* Report Footer */}
-              <div className="mt-16 pt-8 border-t border-slate-200 text-center font-sans">
+              <div className="mt-16 pt-8 border-t border-slate-200 text-center font-sans break-inside-avoid">
                   <p className="text-[10px] text-slate-400 italic">Documento gerado eletronicamente via Sistema Elétrica Marvil em {new Date().toLocaleString('pt-BR')}</p>
                   <p className="text-[10px] text-slate-300 mt-1">Este relatório é de uso interno e confidencial.</p>
               </div>
 
           </div>
       ) : (
-          <div className="bg-secondary p-20 rounded-xl border border-dashed border-gray-700 text-center flex flex-col items-center justify-center space-y-4">
+          <div className="bg-secondary p-20 rounded-xl border border-dashed border-gray-700 text-center flex flex-col items-center justify-center space-y-4 print:hidden">
               <div className="p-4 bg-gray-800 rounded-full text-gray-600">
                   <FileText size={48} />
               </div>
